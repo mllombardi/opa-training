@@ -1,0 +1,20 @@
+{
+  "user_roles": {
+    "alice": ["employee"],
+    "bob": ["employee", "hr"],
+    "carol": ["admin"]
+  },
+  "role_grants": {
+    "employee": [
+      {"method": "GET", "resource": "profile"},
+      {"method": "GET", "resource": "salary_self"}
+    ],
+    "hr": [
+      {"method": "GET", "resource": "salary_any"},
+      {"method": "PUT", "resource": "salary_any"}
+    ],
+    "admin": [
+      {"method": "*", "resource": "*"}
+    ]
+  }
+}

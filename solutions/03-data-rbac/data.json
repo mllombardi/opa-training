@@ -1,0 +1,30 @@
+{
+  "user_roles": {
+    "alice": ["employee"],
+    "bob": ["hr"],
+    "carol": ["admin"],
+    "dave": ["auditor"]
+  },
+  "role_inherits": {
+    "hr": ["employee"],
+    "employee": [],
+    "auditor": [],
+    "admin": []
+  },
+  "role_grants": {
+    "employee": [
+      {"method": "GET", "resource": "profile"},
+      {"method": "GET", "resource": "salary_self"}
+    ],
+    "hr": [
+      {"method": "GET", "resource": "salary_any"},
+      {"method": "PUT", "resource": "salary_any"}
+    ],
+    "auditor": [
+      {"method": "GET", "resource": "*"}
+    ],
+    "admin": [
+      {"method": "*", "resource": "*"}
+    ]
+  }
+}

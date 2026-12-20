@@ -1,0 +1,45 @@
+# Regal settings for the course repo.
+# A few rules are turned off because the course teaches these
+# patterns on purpose. In your own projects, leave them on.
+rules:
+  idiomatic:
+    # Folders are named by module (01-fundamentals), not by package.
+    directory-package-mismatch:
+      level: ignore
+    # Module 2 shows partial objects with boolean values.
+    boolean-assignment:
+      level: ignore
+    # Module 3 shows functions with several bodies comparing with ==.
+    equals-pattern-matching:
+      level: ignore
+    # Module 4 shows comprehensions assigned to rules.
+    prefer-set-or-object-rule:
+      level: ignore
+    # The course uses sprintf, which works on every OPA 1.x version.
+    prefer-string-interpolation:
+      level: ignore
+    no-defined-entrypoint:
+      level: ignore
+  imports:
+    # Role data lives in data.json files, which Regal doesn't read.
+    unresolved-import:
+      level: ignore
+    unresolved-reference:
+      level: ignore
+  performance:
+    # Module 2 exercise 4 uses `with` inside a rule on purpose.
+    with-outside-test-context:
+      level: ignore
+  style:
+    # Module 2 teaches else chains.
+    default-over-else:
+      level: ignore
+    # Rules match the order they're introduced in the course text.
+    messy-rule:
+      level: ignore
+    line-length:
+      max-line-length: 160
+  testing:
+    # Table-driven tests print each case so failures are easy to read.
+    print-or-trace-call:
+      level: ignore

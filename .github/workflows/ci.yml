@@ -1,0 +1,45 @@
+name: Policy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+
+      - name: Format, check, test, coverage (Linux)
+        if: runner.os != 'Windows'
+        run: make ci
+
+      - name: Format, check, test, coverage (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./make.ps1 ci
+
+  lint:
+    name: Lint (Regal)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Regal
+        uses: open-policy-agent/setup-regal@v2
+        with:
+          version: latest
+
+      - name: Lint
+        run: regal lint --format=github modules solutions capstone/solution

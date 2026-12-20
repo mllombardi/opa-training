@@ -1,0 +1,4 @@
+# Keep LF line endings on every OS so `opa fmt --fail` gives the same
+# result on Windows and Linux.
+* text=auto eol=lf
+*.ps1 text eol=crlf

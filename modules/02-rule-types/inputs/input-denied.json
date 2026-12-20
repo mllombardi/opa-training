@@ -1,0 +1,1 @@
+{"method":"POST","path":["finance","salary","bob"],"user":{"name":"alice","roles":[],"department":"engineering"}}

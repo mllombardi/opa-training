@@ -1,0 +1,3 @@
+{
+  "allowed_registries": ["registry.example.com/", "ghcr.io/acme/"]
+}

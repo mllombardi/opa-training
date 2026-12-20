@@ -1,0 +1,1 @@
+{"method":"GET","path":["finance","salary","alice"],"user":{"name":"alice","roles":["employee"],"department":"engineering"}}
